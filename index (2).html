@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Booking WhatsApp</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:15px;
+}
+
+.container{
+    width:100%;
+    max-width:420px;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+.header{
+    background:#25D366;
+    color:white;
+    text-align:center;
+    padding:30px 20px;
+}
+
+.header h1{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.header p{
+    font-size:15px;
+}
+
+.content{
+    padding:25px;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:12px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#25D366;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1ebd5a;
+}
+
+.footer{
+    text-align:center;
+    padding:15px;
+    font-size:13px;
+    color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Booking Online</h1>
+        <p>Pesan langsung via WhatsApp</p>
+    </div>
+
+    <div class="content">
+
+        <input type="text" id="nama" placeholder="Nama Lengkap">
+
+        <input type="date" id="tanggal">
+
+        <input type="time" id="jam">
+
+        <textarea id="pesan" rows="4" placeholder="Tulis kebutuhan / pesan"></textarea>
+
+        <button onclick="kirimWA()">Kirim ke WhatsApp</button>
+
+    </div>
+
+    <div class="footer">
+        © 2026 Booking WhatsApp
+    </div>
+
+</div>
+
+<script>
+function kirimWA(){
+
+    let nama = document.getElementById("nama").value;
+    let tanggal = document.getElementById("tanggal").value;
+    let jam = document.getElementById("jam").value;
+    let pesan = document.getElementById("pesan").value;
+
+    let nomor = "6282231807203";
+
+    let text = 
+`Halo, saya ingin booking.
+
+Nama : ${nama}
+Tanggal : ${tanggal}
+Jam : ${jam}
+
+Pesan :
+${pesan}`;
+
+    let url = `https://wa.me/${nomor}?text=${encodeURIComponent(text)}`;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
